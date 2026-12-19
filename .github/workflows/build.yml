@@ -92,12 +92,14 @@ jobs:
         distribution: 'temurin'
         java-version: '21'
 
-    - name: Decode Keystore
-      uses: timheuer/base64-to-file@v2.0.0
+    # --- changed: the fork has no keystore secret, so a temporary key is created for each build ---
+    - name: Create temporary keystore
       id: android_keystore
-      with:
-        fileName: "android_keystore.jks"
-        encodedString: ${{ secrets.APP_KEYSTORE_BASE64 }}
+      run: |
+        keytool -genkeypair -keystore "$RUNNER_TEMP/android_keystore.jks" \
+          -storepass android123 -keypass android123 -alias key0 \
+          -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Local Build"
+        echo "filePath=$RUNNER_TEMP/android_keystore.jks" >> "$GITHUB_OUTPUT"
 
     - name: Build APK
       run: |
@@ -105,7 +107,7 @@ jobs:
         echo "sdk.dir=${ANDROID_HOME}" > local.properties
         chmod 755 gradlew
         ./gradlew licenseFdroidReleaseReport -PNDK_VERSION="$NDK_VERSION"
-        ./gradlew assembleRelease -PNDK_VERSION="$NDK_VERSION" -Pandroid.injected.signing.store.file=${{ steps.android_keystore.outputs.filePath }} -Pandroid.injected.signing.store.password=${{ secrets.APP_KEYSTORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.APP_KEYSTORE_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.APP_KEY_PASSWORD }}
+        ./gradlew assembleRelease -PNDK_VERSION="$NDK_VERSION" -Pandroid.injected.signing.store.file=${{ steps.android_keystore.outputs.filePath }} -Pandroid.injected.signing.store.password=android123 -Pandroid.injected.signing.key.alias=key0 -Pandroid.injected.signing.key.password=android123
     
     - name: Upload arm64-v8a APK
       uses: actions/upload-artifact@v7
