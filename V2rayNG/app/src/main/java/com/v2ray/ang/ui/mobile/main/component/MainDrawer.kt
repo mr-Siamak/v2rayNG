@@ -34,6 +34,7 @@ import com.v2ray.ang.ui.mobile.compose.AppDivider
 import com.v2ray.ang.ui.mobile.compose.LocalDarkTheme
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 
+// The enum is kept complete on purpose: other files (MainActivity) switch over every entry.
 enum class MainDestination(@DrawableRes val iconRes: Int, @StringRes val labelRes: Int) {
     Subscriptions(R.drawable.ic_subscriptions_24dp, R.string.title_sub_setting),
     PerAppProxy(R.drawable.ic_per_apps_24dp, R.string.per_app_proxy_settings),
@@ -47,18 +48,15 @@ enum class MainDestination(@DrawableRes val iconRes: Int, @StringRes val labelRe
     About(R.drawable.ic_about_24dp, R.string.title_about)
 }
 
+// Only these entries are shown in the side menu. Hidden: Subscriptions, Asset files, Promotion,
+// Logcat, Check for update, Backup & Restore.
 internal val primaryDrawerItems = listOf(
-    MainDestination.Subscriptions,
     MainDestination.PerAppProxy,
     MainDestination.Routing,
-    MainDestination.UserAssets,
     MainDestination.Settings
 )
 
 internal val drawerItems = primaryDrawerItems + listOf(
-    MainDestination.Logcat,
-    MainDestination.CheckUpdate,
-    MainDestination.BackupRestore,
     MainDestination.About
 )
 
