@@ -65,61 +65,64 @@ private val LightColor = lightColorScheme(
     surfaceContainerHighest = Color(0xFFE5E5E5), // Light Gray
 )
 
+// Proxy Hunter palette (same colors as the Windows app): charcoal background, orange / gold accents
 private val DarkColor = darkColorScheme(
-    primary = Color(0xFFC0C0C0), // Silver Gray
-    onPrimary = Color(0xFF303030), // Dark Gray
-    primaryContainer = Color(0xFF474747), // Gray
-    onPrimaryContainer = Color(0xFFE0E0E0), // Light Gray
-    secondary = Color(0xFFf97910), // Orange
-    onSecondary = Color(0xFF4E2600), // Dark Brown
-    secondaryContainer = Color(0xFF6F3800), // Brown
-    onSecondaryContainer = Color(0xFFFFE8D6), // Pale Orange
-    tertiary = Color(0xFF83D6B5), // Mint Green
-    onTertiary = Color(0xFF00382E), // Dark Teal
-    tertiaryContainer = Color(0xFF005143), // Teal
-    onTertiaryContainer = Color(0xFFA0F2D0), // Light Green
-    error = Color(0xFFFFB4AB), // Light Red
-    errorContainer = Color(0xFF93000A), // Dark Red
-    onError = Color(0xFF690005), // Deep Red
-    onErrorContainer = Color(0xFFFFDAD6), // Light Red
-    background = Color(0xFF1C1B1F), // Near Black
-    onBackground = Color(0xFFE6E1E5), // Light Gray
-    surface = Color(0xFF1C1B1F), // Near Black
-    onSurface = Color(0xFFE6E1E5), // Light Gray
-    surfaceVariant = Color(0xFF49454F), // Dark Gray
-    onSurfaceVariant = Color(0xFFCAC4D0), // Light Gray
-    outline = Color(0xFF938F99), // Grayish Purple
-    outlineVariant = Color(0xFF49454F), // Dark Gray
-    inverseSurface = Color(0xFFE6E1E5), // Light Gray
-    inverseOnSurface = Color(0xFF1C1B1F), // Near Black
-    inversePrimary = Color(0xFF000000), // Black
+    primary = Color(0xFFFF8A1F), // Orange
+    onPrimary = Color(0xFF1B1206), // Very dark brown
+    primaryContainer = Color(0xFF3A2410), // Dark warm brown
+    onPrimaryContainer = Color(0xFFFFC247), // Gold
+    secondary = Color(0xFFFFC247), // Gold
+    onSecondary = Color(0xFF1B1206), // Very dark brown
+    secondaryContainer = Color(0xFF3A2D10), // Dark gold
+    onSecondaryContainer = Color(0xFFFFE2A3), // Pale gold
+    tertiary = Color(0xFF4ADE80), // Green
+    onTertiary = Color(0xFF00210C), // Very dark green
+    tertiaryContainer = Color(0xFF0F3A22), // Dark green
+    onTertiaryContainer = Color(0xFFA6F5C3), // Pale green
+    error = Color(0xFFF87171), // Soft red
+    errorContainer = Color(0xFF5C1A1A), // Dark red
+    onError = Color(0xFF3B0A0A), // Very dark red
+    onErrorContainer = Color(0xFFFFD9D9), // Pale red
+    background = Color(0xFF0B0D12), // Charcoal
+    onBackground = Color(0xFFF2F3F6), // Near white
+    surface = Color(0xFF0B0D12), // Charcoal
+    onSurface = Color(0xFFF2F3F6), // Near white
+    surfaceVariant = Color(0xFF1C212B), // Card highlight
+    onSurfaceVariant = Color(0xFFA5AAB6), // Muted text
+    outline = Color(0xFF6D7382), // Muted gray
+    outlineVariant = Color(0xFF272C38), // Edge
+    inverseSurface = Color(0xFFF2F3F6), // Near white
+    inverseOnSurface = Color(0xFF0B0D12), // Charcoal
+    inversePrimary = Color(0xFF8A4500), // Dark orange
     scrim = Color(0xFF000000), // Black
-    surfaceTint = Color(0xFFC0C0C0), // Silver Gray
-    surfaceContainerLowest = Color(0xFF0F0F12), // Near Black
-    surfaceContainerLow = Color(0xFF1A191D), // Dark Gray
-    surfaceContainer = Color(0xFF1E1D21), // Dark Gray
-    surfaceContainerHigh = Color(0xFF282729), // Dark Gray
-    surfaceContainerHighest = Color(0xFF333234), // Dark Gray
+    surfaceTint = Color(0xFFFF8A1F), // Orange
+    surfaceContainerLowest = Color(0xFF07090D), // Almost black
+    surfaceContainerLow = Color(0xFF10131A), // Dark
+    surfaceContainer = Color(0xFF151922), // Card
+    surfaceContainerHigh = Color(0xFF1C212B), // Card highlight
+    surfaceContainerHighest = Color(0xFF232938), // Lighter card
 )
 
 // Semantic Colors
 val colorPing = Color(0xFF009966) // Green
 val colorPingRed = Color(0xFFFF0099) // Pink Red
 val colorConfigType = Color(0xFFf97910) // Orange
-val colorFabActive = Color(0xFFf97910) // Orange
+val colorFabActive = Color(0xFFFF8A1F) // Orange
 val colorFabInactiveLight = Color(0xFF9C9C9C) // Gray
 val colorFabInactiveDark = Color(0xFF646464) // Dark Gray
 val dividerColorLight = Color(0xFFE0E0E0) // Light Gray
 val dividerColorDark = Color(0xFF424242) // Dark Gray
 
 object ThemeManager {
+    // Default theme mode is "2" (always dark) and dynamic (wallpaper) colors are off by default,
+    // so the app keeps the Proxy Hunter look. Both can still be changed in Settings.
     private val _themeMode = MutableStateFlow(
-        MmkvManager.decodeSettingsString(AppConfig.PREF_UI_MODE_NIGHT, "0") ?: "0"
+        MmkvManager.decodeSettingsString(AppConfig.PREF_UI_MODE_NIGHT, "2") ?: "2"
     )
     val themeMode: StateFlow<String> = _themeMode.asStateFlow()
 
     private val _dynamicColorEnabled = MutableStateFlow(
-        MmkvManager.decodeSettingsBool(AppConfig.PREF_DYNAMIC_COLOR, true)
+        MmkvManager.decodeSettingsBool(AppConfig.PREF_DYNAMIC_COLOR, false)
     )
     val dynamicColorEnabled: StateFlow<Boolean> = _dynamicColorEnabled.asStateFlow()
 
@@ -135,9 +138,9 @@ object ThemeManager {
 
     fun refresh() {
         _themeMode.value =
-            MmkvManager.decodeSettingsString(AppConfig.PREF_UI_MODE_NIGHT, "0") ?: "0"
+            MmkvManager.decodeSettingsString(AppConfig.PREF_UI_MODE_NIGHT, "2") ?: "2"
         _dynamicColorEnabled.value =
-            MmkvManager.decodeSettingsBool(AppConfig.PREF_DYNAMIC_COLOR, true)
+            MmkvManager.decodeSettingsBool(AppConfig.PREF_DYNAMIC_COLOR, false)
     }
 }
 
