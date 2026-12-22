@@ -61,16 +61,28 @@ internal fun serverMenuActions(
     (includeManagementActions || action.isShareAction) && (!isComplexProfile || action.supportsComplexProfiles)
 }
 
+// The "+" menu shows only "Import from a local file". The other entries stay in the enum above,
+// so nothing else in the app breaks; they are simply not listed.
 @Composable
 fun ImportMenuContent(onAction: (MainAction) -> Unit) = AppDropdownMenuItems(
-    items = ImportMenuAction.entries,
+    items = listOf(ImportMenuAction.LocalFile),
     labelRes = { it.labelRes },
     onSelected = { onAction(it.action) }
 )
 
+// The three-dot menu hides: Export configs to clipboard, Update subscription, Update subscription (More).
 @Composable
 fun MoreMenuContent(onSelected: (MainMoreMenuAction) -> Unit) = AppDropdownMenuItems(
-    items = MainMoreMenuAction.entries,
+    items = listOf(
+        MainMoreMenuAction.RestartService,
+        MainMoreMenuAction.DeleteAll,
+        MainMoreMenuAction.DeleteDuplicate,
+        MainMoreMenuAction.DeleteInvalid,
+        MainMoreMenuAction.LocateSelected,
+        MainMoreMenuAction.SortByTestResults,
+        MainMoreMenuAction.TestAll,
+        MainMoreMenuAction.TestAllRealPing
+    ),
     labelRes = { it.labelRes },
     onSelected = onSelected
 )
