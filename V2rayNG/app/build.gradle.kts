@@ -86,24 +86,10 @@ android {
         compose = true
     }
 
-    androidResources {
-        generateLocaleConfig = true
-        localeFilters += listOf(
-            "en",
-            "zh-rCN",
-            "zh-rTW",
-            "vi",
-            "ru",
-            "fa",
-            "ar",
-            "az",
-            "bn",
-            "bqi-rIR",
-            "pt-rBR",
-            "pt-rPT",
-            "ps"
-        )
-    }
+        androidResources {
+            generateLocaleConfig = true
+            localeFilters += listOf("en")
+        }
 
     packaging {
         jniLibs {
